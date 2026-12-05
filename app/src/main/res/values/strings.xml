@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sui-Next</string>
+
+    <string name="page_home">主页</string>
+    <string name="page_apps">授权</string>
+    <string name="page_logs">调用记录</string>
+    <string name="open_logs">查看调用记录</string>
+    <string name="page_settings">设置</string>
+
+    <string name="active">已生效</string>
+    <string name="inactive">未生效</string>
+    <string name="module_version">模块版本</string>
+    <string name="manager_version">管理器版本</string>
+    <string name="android_version">Android 版本</string>
+    <string name="device_model">设备型号</string>
+    <string name="fingerprint">系统指纹</string>
+    <string name="selinux">SELinux</string>
+    <string name="zygote_inject">Zygote注入</string>
+    <string name="root_manager">Root管理器</string>
+    <string name="mock_activation">模拟注入状态</string>
+    <string name="mock_auto">自动</string>
+    <string name="mock_on">已生效</string>
+    <string name="mock_off">未生效</string>
+    <string name="backend_uid">后端 UID</string>
+    <string name="server_state">服务状态</string>
+    <string name="quick_actions">快捷操作</string>
+    <string name="reload_shell">重载 Shell 配置</string>
+    <string name="value_yes">是</string>
+    <string name="value_no">否</string>
+
+    <string name="search">搜索</string>
+    <string name="sort">排序</string>
+    <string name="sort_name">应用名</string>
+    <string name="sort_uid">UID</string>
+    <string name="sort_recent">最近调用</string>
+    <string name="sort_reverse">倒序</string>
+    <string name="show_system_apps">显示系统应用</string>
+    <string name="only_configured">仅显示已配置</string>
+    <string name="batch_default">批量应用默认权限</string>
+    <string name="batch_authorize">批量应用授权</string>
+    <string name="batch_exit">退出批量模式</string>
+    <string name="batch_selected">已选择 %1$d 项</string>
+    <string name="batch_change_permission">变更权限</string>
+    <string name="batch_mode_root">始终（Root）</string>
+    <string name="batch_mode_shell">始终（Shell）</string>
+    <string name="batch_mode_ask">询问</string>
+    <string name="batch_mode_default">默认</string>
+    <string name="batch_mode_deny">拒绝且不再询问</string>
+    <string name="batch_mode_hidden">隐藏</string>
+
+    <string name="permission_state">授权状态</string>
+    <string name="mode_root">root (uid 0)</string>
+    <string name="mode_shell">shell (uid 2000)</string>
+    <string name="mode_ask">询问</string>
+    <string name="mode_deny">拒绝且不再询问</string>
+    <string name="mode_hidden">隐藏</string>
+    <string name="default_label">默认</string>
+
+    <string name="allow_user_service">允许 UserService</string>
+    <string name="binder_handoff">Binder 实时移交</string>
+    <string name="handoff_off">关闭</string>
+    <string name="handoff_target">移交至</string>
+    <string name="restart_on_change">权限变更后自动重启应用</string>
+    <string name="log_for_app">记录该应用调用</string>
+    <string name="app_note">备注</string>
+    <string name="launch_app">启动应用</string>
+    <string name="force_stop">强制停止</string>
+    <string name="copy_package">复制包名</string>
+    <string name="clear_app_logs">清除该应用记录</string>
+    <string name="view_app_logs">查看调用记录</string>
+    <string name="app_version">版本</string>
+    <string name="install_time">安装时间</string>
+    <string name="target_sdk">目标 SDK</string>
+    <string name="user_id">用户</string>
+    <string name="app_uid">UID</string>
+
+    <string name="clear_logs">清空记录</string>
+    <string name="export_logs">导出记录</string>
+    <string name="log_filter_all">全部</string>
+    <string name="log_filter_api">接口调用</string>
+    <string name="log_filter_cmd">命令执行</string>
+    <string name="log_api">调用了 %1$s 接口</string>
+    <string name="log_cmd">执行了"%1$s"</string>
+
+    <string name="section_appearance">外观</string>
+    <string name="section_service">服务</string>
+    <string name="section_about">关于</string>
+    <string name="section_debug">调试</string>
+    <string name="theme_settings">主题设置</string>
+    <string name="service_settings">服务设置</string>
+    <string name="about">关于</string>
+    <string name="debug">调试</string>
+    <string name="module_install">模块安装</string>
+
+    <string name="dark_mode">深浅色</string>
+    <string name="dark_system">跟随系统</string>
+    <string name="dark_light">浅色</string>
+    <string name="dark_dark">深色</string>
+    <string name="dynamic_color">动态取色</string>
+    <string name="key_color">主题色</string>
+    <string name="palette_style">调色风格</string>
+    <string name="ui_blur">界面模糊</string>
+    <string name="floating_bar">悬浮底栏</string>
+    <string name="liquid_glass">液态玻璃</string>
+    <string name="section_bottom_bar">底栏</string>
+    <string name="section_authorized">已授权</string>
+    <string name="section_unauthorized">未授权</string>
+
+    <string name="default_permission">默认权限</string>
+    <string name="adb_root">ADB Root</string>
+    <string name="adb_root_off">关闭</string>
+    <string name="adb_root_once">下次启动启用一次</string>
+    <string name="adb_root_always">始终启用</string>
+    <string name="ksu_no_escape">禁止 Shell 提权</string>
+    <string name="legacy_compat">旧版 Shizuku 兼容</string>
+    <string name="user_service_timeout">UserService 空闲超时</string>
+    <string name="permission_timeout">权限确认超时</string>
+    <string name="log_level">日志级别</string>
+    <string name="log_level_quiet">安静</string>
+    <string name="log_level_normal">常规</string>
+    <string name="log_level_verbose">详细</string>
+
+    <string name="version">版本</string>
+    <string name="source_project">源项目</string>
+    <string name="license">许可证</string>
+    <string name="update_channel">更新通道</string>
+    <string name="check_update">检查更新</string>
+    <string name="channel_stable">稳定版</string>
+    <string name="channel_nightly">每夜版</string>
+
+    <string name="collect_logs">抓取日志</string>
+    <string name="mock_records">填充示例记录</string>
+    <string name="export_config">导出配置</string>
+    <string name="import_config">导入配置</string>
+    <string name="reset_all">清除全部数据</string>
+    <string name="reset_warning_title">清除全部数据</string>
+    <string name="reset_warning_content">将删除全部应用授权、调用记录、主题与服务设置。此操作不可撤销。</string>
+    <string name="reset_second_title">再次确认</string>
+    <string name="reset_second_content">所有本地数据将被清空，模块配置也会恢复默认。确定继续？</string>
+    <string name="continue_label">继续</string>
+    <string name="reset_confirm">确认清除</string>
+
+    <string name="install_module">安装 Sui-Next 模块</string>
+    <string name="export_module">导出 Sui-Next 模块</string>
+    <string name="export_install_log">导出安装日志</string>
+    <string name="manual_path">手动指定管理器与路径</string>
+    <string name="manager_package">管理器包名</string>
+    <string name="install_path">安装路径</string>
+    <string name="open_root_manager">打开 Root 管理器</string>
+    <string name="save_log">保存日志</string>
+    <string name="install_idle">待安装</string>
+    <string name="install_running">安装中</string>
+    <string name="install_success">安装成功</string>
+    <string name="install_failed">安装失败</string>
+
+    <string name="cancel">取消</string>
+
+    <string name="action_done">%1$s：已执行</string>
+    <string name="action_unavailable">%1$s：服务未连接</string>
+    <string name="action_failed">%1$s：失败</string>
+    <string name="update_current">服务端 v%1$d，内置界面完整：%2$s</string>
+    <string name="update_no_service">服务未连接，无法读取版本</string>
+    <string name="install_command">安装命令</string>
+    <string name="install_command_hint">留空自动探测，用 $ZIP 代表模块路径</string>
+    <string name="module_not_synced">资源目录里没有已编译模块</string>
+    <string name="module_export_failed">没有可导出的模块 zip</string>
+    <string name="manager_not_found">未找到 Root 管理器</string>
+    <string name="module_version_line">版本： %1$s (API %2$d)</string>
+    <string name="module_version_value">%1$s (API %2$d)</string>
+    <string name="dark_oled">纯黑 (OLED)</string>
+</resources>

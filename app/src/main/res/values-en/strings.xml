@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_logs">View call logs</string>
+    <string name="manager_version">Manager version</string>
+    <string name="module_version_line">Version: %1$s (API %2$d)</string>
+    <string name="dark_oled">Pure black (OLED)</string>
+</resources>

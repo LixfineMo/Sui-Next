@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_logs">呼び出し履歴を表示</string>
+    <string name="manager_version">マネージャーバージョン</string>
+    <string name="module_version_line">バージョン： %1$s (API %2$d)</string>
+    <string name="dark_oled">ピュアブラック (OLED)</string>
+</resources>

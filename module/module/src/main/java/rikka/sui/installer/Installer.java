@@ -1,0 +1,133 @@
+/*
+ * This file is part of Sui.
+ *
+ * Sui is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Sui is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with Sui.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * Copyright (c) 2021-2026 Sui Contributors
+ */
+
+package rikka.sui.installer;
+
+import android.content.Context;
+import android.os.Looper;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.Locale;
+import rikka.sui.util.Log;
+import rikka.sui.util.SystemPackages;
+import rikka.sui.util.SystemPackages.SystemPackage;
+
+public class Installer {
+
+    private static final int PACKAGE_INFO_RETRY_COUNT = 120;
+
+    private static void info(String message) {
+        // The installer also runs from a native supervisor with stdio closed.
+        // Keep stdout for module installation and logcat for runtime diagnosis.
+        System.out.println(message);
+        Log.i("Installer", message);
+    }
+
+    private static boolean saveApplicationInfoToFile(
+            String path, String fileName, String name, SystemPackage systemPackage) throws IOException {
+        if (systemPackage == null) {
+            info("! Can't resolve the " + name + " package");
+            return false;
+        }
+
+        info("- " + name + ": packageName=" + systemPackage.packageName + ", uid=" + systemPackage.uid
+                + ", processName=" + systemPackage.processName);
+
+        File file = new File(path, fileName);
+        File temporaryFile = new File(path, fileName + ".new." + android.os.Process.myPid());
+        if (temporaryFile.exists() && !temporaryFile.delete()) {
+            throw new IOException("Can't delete " + temporaryFile);
+        }
+
+        try (FileWriter writer = new FileWriter(temporaryFile)) {
+            writer.write(String.format(
+                    Locale.ENGLISH,
+                    "%s\n%d\n%s",
+                    systemPackage.packageName,
+                    systemPackage.uid,
+                    systemPackage.processName));
+        }
+
+        if (!temporaryFile.renameTo(file)) {
+            temporaryFile.delete();
+            throw new IOException("Can't replace " + file);
+        }
+        SystemPackage saved = SystemPackages.readPackageMetadata(path, fileName);
+        if (saved == null
+                || !systemPackage.packageName.equals(saved.packageName)
+                || systemPackage.uid != saved.uid
+                || !systemPackage.processName.equals(saved.processName)) {
+            throw new IOException("Invalid package metadata in " + file);
+        }
+        return true;
+    }
+
+    private static SystemPackage[] resolvePackages(Context context) throws InterruptedException {
+        SystemPackage systemUi = null;
+        SystemPackage settings = null;
+
+        for (int attempt = 0; attempt < PACKAGE_INFO_RETRY_COUNT; ++attempt) {
+            if (systemUi == null) {
+                systemUi = SystemPackages.resolveSystemUi(context);
+            }
+            if (settings == null) {
+                settings = SystemPackages.resolveSettings(context);
+            }
+            if (systemUi != null && settings != null) {
+                break;
+            }
+
+            if (attempt == 0 || (attempt + 1) % 10 == 0) {
+                info("- Waiting for PackageManager (" + (attempt + 1) + "/" + PACKAGE_INFO_RETRY_COUNT + ")");
+            }
+            Thread.sleep(1000);
+        }
+
+        return new SystemPackage[] {systemUi, settings};
+    }
+
+    @SuppressWarnings("deprecation")
+    public static void main(String[] args) throws IOException, InterruptedException {
+        info("- AppProcess: main");
+
+        if (Looper.getMainLooper() == null) {
+            Looper.prepareMainLooper();
+        }
+        Context context = SystemPackages.createSystemContext();
+        SystemPackage[] packages = resolvePackages(context);
+
+        if (packages[0] == null || packages[1] == null) {
+            info("! PackageManager did not resolve all required packages");
+            System.exit(1);
+            return;
+        }
+
+        if (!saveApplicationInfoToFile(args[0], "system_ui", "SystemUI", packages[0])
+                || !saveApplicationInfoToFile(args[0], "settings", "Settings", packages[1])) {
+            info("! Failed to save package metadata");
+            System.exit(1);
+            return;
+        }
+        info("- AppProcess: exit");
+        // app_process 在部分平台的 JVM 析构阶段会抛 native SIGSEGV。走 Runtime.exit
+        // 直接结束进程，跳过 DestroyJavaVM；失败路径同样用 System.exit。
+        System.exit(0);
+    }
+}

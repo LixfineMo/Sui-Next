@@ -1,0 +1,2 @@
+-keep class rikka.suinext.data.** { *; }
+-dontwarn top.yukonga.miuix.kmp.blur.**

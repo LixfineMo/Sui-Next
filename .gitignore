@@ -1,0 +1,20 @@
+# ---- manager app ----
+/.gradle
+/build
+/app/build
+/local.properties
+/.idea
+*.iml
+.DS_Store
+
+# ---- 附加模块工程（module/ 是独立 Gradle build）----
+/module/.gradle
+/module/build
+/module/out
+/module/**/build
+/module/local.properties
+/module/.cxx
+/module/**/.cxx
+
+# ---- 编译产物：由 syncSuiNextModule 生成，不提交二进制 ----
+/app/src/main/assets/sui-next-module.zip

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="open_logs">查看調用記錄</string>
+    <string name="manager_version">管理器版本</string>
+    <string name="module_version_line">版本： %1$s (API %2$d)</string>
+    <string name="dark_oled">純黑 (OLED)</string>
+</resources>
