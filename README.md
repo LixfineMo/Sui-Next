@@ -61,9 +61,8 @@ cd ..
 gradlew.bat assembleDebug
 ```
 
-- `syncSuiNextModule` 先编模块并同步到 `app/src/main/assets/sui-next-module.zip`，`assembleDebug` 已挂在 `merge*Assets` 上，一条命令即可「先编模块、再编 APK」。
+- `syncSuiNextModule` 先编模块并同步到 `app/src/main/assets/sui-next-module.zip`，`assembleDebug` 已挂在 `merge*Assets` 上，一条命令/点击运行即可「先编模块、存放、再编 APK」。
 - 环境：JDK 21、SDK Platform 37、Build-Tools 36.0.0、NDK 30.x（自动探测复用本机已装版本）、CMake ≥ 3.31、Gradle 9.9.2。
-- AS 点 Run 会按部署设备注入 ABI，产出的是单 ABI 部署包；**发布包一律用命令行**。`verifyNativeAbis` 应打印 `armeabi-v7a / arm64-v8a / x86 / x86_64` 各 7 个 so。
 - 改过模块侧源码（`SuiService`、`sui.apk` 资源、脚本等）后必须重新 `syncModuleToManagerAssets` → 刷入 → 重启，只编 APK 不会更新手机里已注入的 dex。
 
 </details>
@@ -90,7 +89,7 @@ gradlew.bat assembleDebug
 | --- | --- |
 | 拉黑 | 持久拒绝，不再询问 |
 | 拒绝 | 仅本次拒绝，不写持久配置 |
-| 选择始终方式 | 滑出 `Root（UID 0）` / `Shell（UID 2000）`，Shell 被强调 |
+| 选择始终方式 | 滑出 `Root（UID 0）` / `Shell（UID 2000）` |
 | 仅允许本次操作（选择） | 同样二选一，但只放行当前 pid |
 
 授权页分成「已授权」「未授权」两个板块，授权过的排在最前；右上角「批量应用授权」进入多选模式，可把勾选的应用批量设为**始终（Root）/ 始终（Shell）/ 询问 / 默认 / 拒绝且不再询问 / 隐藏**。应用详情里还能开关 UserService、指定 **Binder 移交**目标（指定后目标直接接管 Binder，不再走自身权限判断）、查看调用记录。
